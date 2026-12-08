@@ -8,8 +8,6 @@
       "Bash(test:*)",
       "Bash(mkdir:*)",
       "Bash(cp:*)",
-      "Bash(curl:*)",
-      "Bash(zip:*)",
       "Bash(head:*)",
       "Bash(wc:*)"
     ]

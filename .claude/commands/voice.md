@@ -17,8 +17,7 @@ Follow the Context Engineering rules in CLAUDE.md:
 ## When to Use
 
 - **Before a first repurpose**: Build a voice profile from the client's existing content so `/repurpose` nails their voice on the first try
-- **For repeat clients**: Establish a persistent voice profile that improves with each batch
-- **During `/setup`**: Optional step to pre-configure a voice profile
+- **For repeat clients**: Establish a persistent voice profile that `/repurpose` uses as the baseline for every batch
 
 ## Pipeline
 
@@ -55,6 +54,8 @@ For each sample, accept:
 - **URL**: Use WebFetch to retrieve the content
 - **File path**: Read from disk
 - **Pasted text**: Accept inline
+
+Create a URL-safe client slug from the client name (lowercase, hyphens, no special chars). `/repurpose` forms the slug the same way, so it finds the saved profile.
 
 Save all samples to `config/voices/<client-slug>/samples/`:
 - `sample-1.md`, `sample-2.md`, etc.

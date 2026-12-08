@@ -1,6 +1,6 @@
 # /setup -- Member Customization Wizard
 
-Walk the member through configuring their Content Repurposing instance. Fills out `config/member-profile.md` with their business details, branding, and preferences.
+Walk the member through configuring their Content Repurposing instance. Fills out `config/member-profile.md` with their business details, niche, and pricing.
 
 ## Input: $ARGUMENTS
 
@@ -21,7 +21,7 @@ Tell the member:
 ```
 Welcome to Content Repurposing setup.
 
-I'll ask you a few questions to configure your branding and preferences.
+I'll ask you a few questions to configure your branding, niche, and pricing.
 This only needs to be done once -- your settings will be used for every
 repurposing batch you run.
 ```
@@ -46,18 +46,6 @@ Ask the member for the following information. Use AskUserQuestion where appropri
 9. What do you charge for a weekly retainer (4 batches/mo)? (e.g., $1,200/mo)
 10. What do you charge for full repurposing + scheduling? (e.g., $2,500/mo)
 
-**Deliverable Branding**
-11. What should the deliverable header say? (e.g., "Content Package by [Name] | [Business]")
-12. What should the footer say? (e.g., "Questions? Email me at [email]")
-13. What's your primary brand color? (hex code, e.g., #2563eb)
-14. What's your accent color? (hex code, e.g., #f59e0b)
-
-**Preferences**
-15. Default target platforms? (all / custom selection)
-16. Include video scripts? (yes / no)
-17. Include audiogram highlights? (yes / no -- only relevant for audio/video source content)
-18. Preferred source content type? (podcast transcripts / YouTube transcripts / blog posts / all)
-
 ### Step 3: Write Profile
 
 Write the completed profile to `config/member-profile.md`:
@@ -80,18 +68,6 @@ Write the completed profile to `config/member-profile.md`:
 - Single batch price: [answer]
 - Weekly retainer price: [answer]
 - Full repurposing + scheduling price: [answer]
-
-## Deliverable Branding
-- Report header: [answer]
-- Footer: [answer]
-- Primary color: [answer]
-- Accent color: [answer]
-
-## Preferences
-- Default target platforms: [answer]
-- Include video scripts: [answer]
-- Include audiogram highlights: [answer]
-- Preferred source content type: [answer]
 ```
 
 ### Step 4: Confirm
@@ -108,6 +84,7 @@ You can edit it anytime. Next steps:
                  by analyzing their writing samples. This gives
                  /repurpose a head start on matching their tone.
 
-Note: Tool permissions are pre-configured in .claude/settings.local.json.
-You won't need to approve individual tool calls during repurposing runs.
+Note: Tool permissions are pre-configured in .claude/settings.json.
+Depending on your Claude Code permission mode, you may still be asked
+to approve file writes during repurposing runs.
 ```
