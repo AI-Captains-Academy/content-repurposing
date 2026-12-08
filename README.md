@@ -6,15 +6,24 @@ Built for the "content multiplier" sales motion: repurpose the prospect's latest
 
 ## Requirements
 
-- [Claude Code](https://docs.anthropic.com/en/docs/claude-code) CLI installed and configured
+- [Claude Code](https://code.claude.com/docs/en/setup) CLI installed and configured
+- [Git](https://git-scm.com/downloads), to copy the rig
 
 ## Setup
 
-1. Clone this repo
-2. Open the `content-repurposing/` directory in Claude Code
-3. Run `/setup` to configure your branding, niche, and pricing
-4. (Optional) Run `/voice [client name]` to pre-build a voice profile from writing samples
-5. Run `/repurpose` to generate your first content batch
+Copy the rig and open it in Claude Code:
+
+```bash
+git clone https://github.com/AI-Captains-Academy/content-repurposing.git
+cd content-repurposing
+claude
+```
+
+Then:
+
+1. Run `/setup` to configure your branding, niche, and pricing
+2. (Optional) Run `/voice [client name]` to pre-build a voice profile from writing samples
+3. Run `/repurpose` to generate your first content batch
 
 ## Usage
 
@@ -27,7 +36,6 @@ Built for the "content multiplier" sales motion: repurpose the prospect's latest
 You'll be asked for:
 - Client name
 - Source content (file path, URL, or paste)
-- Target platforms (all or custom selection)
 - Mode: light or full
 
 The rig runs a 6-agent pipeline:
@@ -37,9 +45,9 @@ The rig runs a 6-agent pipeline:
 3. **Repurposing Strategist** -- maps themes to platforms, assigns angles
 4. **Platform Writer** (x8 full, x2 light) -- writes platform-native content in the creator's voice
 5. **Cover Letter Writer** -- writes a personalized outreach email (150-250 words, 3 subject lines)
-6. **Quality Reviewer** -- validates voice consistency, platform fit, and content accuracy
+6. **Quality Reviewer** (full mode only) -- validates voice consistency, platform fit, and content accuracy
 
-Output lands in `output/<client-slug>/`.
+Output lands in `output/<client-slug>/`. A new batch for the same client writes to the same folder and overwrites the earlier files. To keep an earlier batch, move or rename that folder first.
 
 ## What You Get
 
@@ -71,6 +79,7 @@ output/<client-slug>/
 
 ```
 output/<client-slug>/
+  README.md                        # File list + next steps
   plan.md                          # Repurposing plan (mode: light)
   source/
     original-content.md            # Raw source content
@@ -86,7 +95,7 @@ output/<client-slug>/
     cold-email.md                  # Cold outreach email + 3 subject lines
 ```
 
-Light mode runs analysis + voice profiling + strategy + 2 content pieces, then produces a cold email. Send the email with the sample pieces, run full mode if the prospect responds.
+Light mode runs analysis + voice profiling + strategy + 2 content pieces, then produces a cold email. Send the email with the sample pieces, run full mode if the prospect responds. Give full mode the same client name and source content, and it asks whether to reuse the analysis, voice profile, and strategy. It writes the X thread and LinkedIn post again, so keep a copy of the two you sent.
 
 ## How the Sales Motion Works
 
@@ -100,12 +109,16 @@ This is proof-of-work selling. You don't pitch "content repurposing services" --
 
 ## Configuration
 
-Your settings live in `config/member-profile.md`. Run `/setup` to configure, or edit directly.
+Your settings live in `config/member-profile.md` (made by `/setup`). Run `/setup` to configure, or edit directly.
 
 ## Commands
 
 | Command | What it does |
 |---------|-------------|
-| `/setup` | Configure your branding, niche, and preferences |
+| `/setup` | Configure your branding, niche, and pricing |
 | `/voice` | (Optional) Pre-build a voice profile from a client's writing samples |
 | `/repurpose` | Repurpose content for a client |
+
+## Credits
+
+Inspired by the [safe-agentic-workflow](https://github.com/bybren-llc/safe-agentic-workflow) pattern by Bybren LLC.

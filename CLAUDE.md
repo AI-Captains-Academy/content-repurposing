@@ -13,7 +13,7 @@ Members use the output to close $800-$3,000/mo retainer deals with the "content 
 
 ## Quick Start
 
-- `/setup` -- Configure your branding, niche, and preferences (run once)
+- `/setup` -- Configure your branding, niche, and pricing (run once)
 - `/voice` -- (Optional) Pre-build a voice profile for a client from their writing samples
 - `/repurpose` -- Repurpose content for a client (you'll choose light or full mode)
 
@@ -78,8 +78,8 @@ Task tool with all that content pasted  <- doubled context usage
 ## Workflow: /repurpose
 
 ### Phase 1: Input & Planning (MANDATORY)
-1. Read `config/member-profile.md` for member branding/niche
-2. Collect: client name, source content (file path, URL, or pasted text), target platforms (or "all"), any existing brand voice notes
+1. Read `config/member-profile.md` for member branding/niche. If it does not exist, tell the user to run `/setup` first and stop.
+2. Collect: client name, source content (file path, URL, or pasted text), any existing brand voice notes
 3. **Ask: "Light mode or full mode?"**
    - **Light**: X thread + LinkedIn post + cold email. Faster, fewer tokens. Good for initial prospecting.
    - **Full**: Complete 8+ piece content package. Good for closing retainer deals.
@@ -89,6 +89,8 @@ Task tool with all that content pasted  <- doubled context usage
 7. Save plan to `output/<client-slug>/plan.md` (include `mode: light` or `mode: full`)
 
 ### Phase 2: Analysis (both in parallel)
+**Check for an earlier run first**: If `research/content-analysis.md`, `research/voice-profile.md`, and `strategy/repurposing-plan.md` all exist for this client, ask "Reuse them, or redo them?" On reuse, skip Phases 2 and 3 and go to Phase 4.
+
 8. **Check for existing voice profile**: Look for `config/voices/<client-slug>/voice-profile.md`. If it exists, it was built from writing samples via `/voice` -- pass it to the Voice Profiler as a baseline to refine (not replace).
 9. Spawn **Content Analyzer** (max_turns: 12) -- extracts themes, talking points, structure
 10. Spawn **Voice Profiler** (max_turns: 10) -- builds voice profile from source content (or refines existing baseline)
@@ -96,8 +98,8 @@ Task tool with all that content pasted  <- doubled context usage
 12. For any missing research file: re-spawn the responsible agent with max_turns: 8 and focused prompt. If still missing after retry: create a minimal placeholder noting the gap and proceed.
 
 ### Phase 3: Strategy
-12. Spawn **Repurposing Strategist** (max_turns: 12) -- maps themes to platforms
-13. Verify `strategy/repurposing-plan.md` exists
+13. Spawn **Repurposing Strategist** (max_turns: 12) -- maps themes to platforms
+14. Verify `strategy/repurposing-plan.md` exists
 
 ### Phase 4: Content Generation
 
@@ -106,36 +108,36 @@ Task tool with all that content pasted  <- doubled context usage
 
 **Group A (parallel)** -- no dependencies:
 
-14. Spawn **Platform Writer** x4 in parallel:
+15. Spawn **Platform Writer** x4 in parallel:
     - `content/x-thread.md` (X/Twitter thread)
     - `content/linkedin-post.md` (LinkedIn post)
     - `content/instagram-carousel.md` (Instagram carousel script)
     - `content/email-newsletter.md` (Email newsletter issue)
 
-15. Verify Group A files exist
+16. Verify Group A files exist
 
 **Group B (parallel, after A):**
 
-16. Spawn **Platform Writer** x4 in parallel:
+17. Spawn **Platform Writer** x4 in parallel:
     - `content/blog-post.md` (SEO-optimized blog post)
     - `content/video-scripts.md` (3 short-form video scripts)
     - `content/pull-quotes.md` (Pull quotes and graphics copy)
     - `content/audiogram-highlights.md` (Audiogram transcript highlights)
 
-17. Verify all 8 content files exist
+18. Verify all 8 content files exist
 
 ### Mode Branch (after Phase 4)
 - If `mode: light` -> skip to **Phase L: Light Output**
 - If `mode: full` -> continue to Phase 5
 
 ### Phase 5: Cover Letter
-18. Spawn **Cover Letter Writer** (max_turns: 10) -- personalized outreach from member to prospect
-19. Verify `sales/cover-letter.md` exists
+19. Spawn **Cover Letter Writer** (max_turns: 10) -- personalized outreach from member to prospect
+20. Verify `sales/cover-letter.md` exists
 
 ### Phase 6: Quality Gate (MANDATORY)
-20. Spawn **Quality Reviewer** (model: opus, max_turns: 20)
-21. If APPROVED: proceed
-22. If BLOCKED: re-spawn relevant agent(s) with QAS feedback, max 2 iterations
+21. Spawn **Quality Reviewer** (model: opus, max_turns: 20)
+22. If APPROVED: proceed
+23. If BLOCKED: re-spawn relevant agent(s) with QAS feedback, max 2 iterations
 
 ### Phase L: Light Output (light mode only)
 
@@ -191,15 +193,20 @@ Cold email: output/<client-slug>/sales/cold-email.md
 Next steps:
 1. Review the X thread and LinkedIn post
 2. Send the cold email with the sample pieces attached
-3. If the prospect responds, run /repurpose in full mode for the complete 8-piece package
+3. If the prospect responds, run /repurpose in full mode, with the same client name and source content, for the complete 8-piece package
+
+Note: full mode can reuse this research, but it writes the X thread and
+LinkedIn post again, so keep a copy of the two you send. A batch from new
+source content overwrites the files in output/<client-slug>/. To keep this
+batch, move or rename that folder first.
 ```
 
 L5. STOP -- do NOT continue to Phase 5 or beyond.
 
 ### Phase 7: Output
-23. Verify all files exist
-24. Generate `output/<client-slug>/README.md`
-25. Report results with next steps
+24. Verify all files exist
+25. Generate `output/<client-slug>/README.md`
+26. Report results with next steps
 
 ## Quality Gate Checklist (Quality Reviewer Owns This)
 
@@ -272,6 +279,7 @@ output/<client-slug>/
 ### Light Mode Output
 ```
 output/<client-slug>/
+  README.md                        # File list + next steps
   plan.md                          # Repurposing plan (mode: light)
   source/
     original-content.md            # Raw source content
